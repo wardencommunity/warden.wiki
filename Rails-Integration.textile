@@ -1,0 +1,1 @@
+Rails Warden: http://github.com/hassox/rails_warden
