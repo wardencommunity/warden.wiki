@@ -18,7 +18,7 @@ Warden sits in the rack stack, _after_ the session middleware (that stores a ses
 
 Warden injects a lazy object into the rack environment at env['warden'].  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
 
-<pre><code>env['warden'].authenticated?                     # Ask the question if a request has been previously authenticated
+<pre><code>  env['warden'].authenticated?                     # Ask the question if a request has been previously authenticated
   env['warden'].authenticated?(:foo)            # Ask the question if a request is authenticated for the :foo scope
   env['warden'].authenticate(:password)      # Try to authenticate via the :password strategy.  If it fails proceed anyway.
   env['warden'].authenticate!(:password)     # Ensure authentication via the password strategy. If it fails, bail.
@@ -28,7 +28,7 @@ If you don't want to authenticate a request, just don't ask env['warden'] to aut
 
 After authentication is performed, if successful, it will provide access to the "user" object.  This can be anything except nil.
 
-<pre><code>env['warden'].authenticate(:password)
+<pre><code>  env['warden'].authenticate(:password)
   env['warden'].user # the user object 
 </code></pre>
 
@@ -40,7 +40,7 @@ h2. Failing Authentication
 
 When authentication should be failed, simply throw a :warden symbol at any point downstream of the Warden middleware.  You can also add an options hash to the throw to include arbitrary information about the throw.  
 
-<pre><code>throw(:warden)  # Bail out for an authentication failure
+<pre><code>  throw(:warden)  # Bail out for an authentication failure
   throw(:warden, :stuff => "foo")  # Bail out with some options to provide some context
 </code></pre>
 
