@@ -61,7 +61,7 @@ This callback is run before each user is logged out. This is useful for deleting
 h3. Example
 
 <pre><code>
-Warden::Manager.before_failure do |user,auth,opts|
+Warden::Manager.before_logout do |user,auth,opts|
   user.forget_me!
   auth.response.delete_cookie "remember_token"
 end
