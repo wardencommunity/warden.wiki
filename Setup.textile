@@ -34,8 +34,6 @@ You'll need to declare some strategies to be able to get Warden to actually auth
 
 h2.  Use it in your application
 
-Question: Where can you put this code (e.g. controller, view, model, d. all of the above) ?  
-
 <pre><code>
 env['warden'].authenticate!  # use defaults :password and :basic
 env['warden'].authenticate! :password # Use the :password strategy only
