@@ -50,7 +50,7 @@ There are also a number of actions you can take in your strategy.
 * halt!  # halts cascading of strategies.  Makes this one the last one processed
 * pass # ignore this strategy.  It is not required to call this and this is only sugar
 * success! # Supply _success!_ with a user object  to _log in_  a user.  Causes a _halt!_
-* fail!          # Sets the strategy to fail.  Causes a _halt_
+* fail!          # Sets the strategy to fail.  Causes a _halt!_
 * redirect!  # redirect to another url.  You can supply it with params to be encoded and also options.  Causes a _halt!_
 * custom!  # return a custom rack array to be handed back untouched.  Causes a _halt!_
 
