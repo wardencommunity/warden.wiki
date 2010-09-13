@@ -22,16 +22,12 @@ h2. Session Setup
 One of the results of using any kind of object as a user object, is that you need to tell Warden how to serialize the user in and out of the session.  You'll need to set this up
 
 <pre><code>
-use Warden::Manager do |manager|
-  manager.serializers.update(:session) do
-    def serialize(user)
-      user.id
-    end
+Warden::Manager.serialize_into_session do
+  user.id
+end
 
-    def deserialize(id)
-      User.get(id)
-    end
-  end
+Warden::Manager.serialize_from_session do
+  User.get(id)
 end
 </code></pre>
 
