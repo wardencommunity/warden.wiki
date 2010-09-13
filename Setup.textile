@@ -1,0 +1,40 @@
+Warden unfortunately requires some setup.  This can be alleviated somewhat for your framework by using plugins if they're available.  
+
+h2. Rack Setup
+
+Warden _must_ be downstream of some kind of session middleware.  It _must_ have a failure application declared, and you should declare which strategies to use by default.
+
+<pre><code>
+Rack::Builder.new do
+  use Rack::Session::Cookie
+
+  use Warden::Manager do |manager|
+    manager.default_strategies :password, :basic
+    manager.failure_app = BadAuthenticationEndsUpHere
+  end
+
+  run SomeApp
+end
+</code></pre>
+
+h2. Session Setup
+
+One of the results of using any kind of object as a user object, is that you need to tell Warden how to serialize the user in and out of the session.  You'll need to set this up
+
+<pre><code>
+Warden::Manager.serialize_into_session{ |user| user.id }
+Warden::Manager.serialize_from_session{ |key| User.get(id)}
+</code></pre>
+
+This can of course be as complex as needed.
+
+h2. Declare Some Strategies
+
+You'll need to declare some strategies to be able to get Warden to actually authenticate.  See the [[Strategies]] page for more information.
+
+h2.  Use it in your application
+
+<pre><code>
+env['warden'].authenticate!  # use defaults :password and :basic
+env['warden'].authenticate! :password # Use the :password strategy only
+</code></pre>
