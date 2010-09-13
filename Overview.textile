@@ -44,7 +44,7 @@ When authentication should be failed, simply throw a :warden symbol at any point
   throw(:warden, :stuff => "foo")  # Bail out with some options to provide some context
 </code></pre>
 
-What this does is bail out to a "failure application" that you must setup.  The failure application, a standard rack application, is there to handle cases of failed authentication.  You may use it to render a login form for example.
+What this does is bail out to a "failure application" that you must set up.  The failure application, a standard rack application, is there to handle cases of failed authentication.  You may use it to render a login form for example.
 
 See [[Failures]] for more information
 
