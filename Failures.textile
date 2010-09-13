@@ -1,0 +1,22 @@
+When a failure occurs when authenticating a response in Warden, a rack endpoint is called.  This Rack endpoint is refereed to as the _failure app_.
+
+When you add the middleware to the stack, you need to provide it with a rack endpoint to be called when there is a failure with the authentication.  
+
+h2. Failing Authentication
+
+To fail authentication simply throw an :warden symbol.  You can throw it as a bare symbol, or with a hash.
+
+<pre><code>
+throw(:warden)  # bails out to the failure application
+throw(:warden, :some => :option) # bails out to the failure application  and places the options hash in env['warden.options']
+</code></pre>
+
+This can be thrown in any downstream middleware or endpoint. 
+
+When a failure occurs and :warden is thrown, here's what happens:
+
+# The lazy auth object is checked for redirects, custom rack responses etc.  If there is a failure, or nothing has occurred, the failure app is called
+# env['PATH_INFO'] is re-written to "/unauthenticated"
+# any options passed to the throw are included at env['warden.options']
+# Any before_failure [[Callbacks]] are called
+# The failure application is called
