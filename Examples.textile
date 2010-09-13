@@ -1,5 +1,3 @@
-h2. Sinatra
-
 * A very simple example of "Warden in Sinatra":https://gist.github.com/b032e2874a7f9665077c
 * An example setup of "Warden in Rails 2.3.2":http://gist.github.com/104234
 * An example "Twitter OAuth strategy":http://pastie.org/466044 written by Ben Burket
