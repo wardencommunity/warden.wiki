@@ -3,6 +3,7 @@ There are a number of callbacks at various points in the authentication cycle av
 * after_set_user
 * after_authentication
 * before_failure
+* before_logout
 
 With all callbacks, you can add as many as you like, and they will be executed in the order they were declared.
 
@@ -50,5 +51,18 @@ Warden::Manager.before_failure do |env, opts|
   request = Rack::Request.new(env)
   env['SCRIPT_INFO'] =~ /\/(.*)/
   request.params[:action] = $1
+end
+</code></pre>
+
+h2. before_logout
+
+This callback is run before each user is logged out. This is useful for deleting a remember_me token from users.
+
+h3. Example
+
+<pre><code>
+Warden::Manager.before_failure do |user,auth,opts|
+  user.forget_me!
+  auth.response.delete_cookie "remember_token"
 end
 </code></pre>
