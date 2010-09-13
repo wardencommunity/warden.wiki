@@ -25,14 +25,14 @@ Warden::Manager.after_set_user do |user, auth, opts|
 end
 </code></pre>
 
-h2. after_authenticated
+h2. after_authentication
 
 Executed every time the user is authenticated (first time in each session).
 
 h3. Example
 
 <pre><code>
-Warden::Manager.after_authenticated do |user,auth,opts|
+Warden::Manager.after_authentication do |user,auth,opts|
   user.last_login = Time.now
 end
 </code></pre>
