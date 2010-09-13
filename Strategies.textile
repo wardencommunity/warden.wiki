@@ -79,4 +79,4 @@ For some things like OpenID, Facebook or Google, a strategy may be useful to sha
 
 Declaring a strategy has been made as simple as possible whilst remaining flexible.  
 
-Instead, the more realistic wins to be had from sharing strategies between application instances are more fully realized on multiple applications by the same company.  Many small applications can all be given the same authentication.  For example, you may want to throw up a quick test application in Sinatra or straight Rack.  Using Warden you can share the same strategies from your main application and provide consistent, company wide authentication requirements.
+The most obvious wins to be had from sharing strategies between application instances are by multiple applications run by the same company.  Many small applications can all be given the same authentication.  For example, you may want to throw up a quick test application in Sinatra or straight Rack.  Using Warden you can share the same strategies from your main application and provide consistent, company wide authentication requirements.
