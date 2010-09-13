@@ -13,3 +13,4 @@ Topics:
 * [[Scopes]] allow for multiple simultaneous users to be logged in
 * [[Authenticated Session Data]] ties data to a user.  You can selectively clear out a single users session data without affecting the rest.
 * [[Examples]] of Warden in use
+* [[External Resources]]
