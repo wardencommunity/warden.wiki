@@ -1,19 +1,19 @@
 h2. Rails 
 
 h3. Gems
-"RailsWarden":http://github.com/hassox/rails_warden
 
-h3. Rails Engines
+* "RailsWarden":http://github.com/hassox/rails_warden
 
-"Devise":http://github.com/plataformatec/devise
-"Prison":http://github.com/jnicklas/prison
+h3. Engines
+
+* "Devise":http://github.com/plataformatec/devise
+* "Prison":http://github.com/jnicklas/prison
 
 h2. Sinatra 
 
-In addition, an example gist is available here: "http://gist.github.com/107966":http://gist.github.com/107966
-
-"Sinatra Warden":http://github.com/jsmestad/sinatra_warden/
-"Sinatra More":http://github.com/nesquena/sinatra_more/
+* "Sinatra Warden":http://github.com/jsmestad/sinatra_warden/
+* "Sinatra More":http://github.com/nesquena/sinatra_more/
+* "Example Gist":http://gist.github.com/107966
 
 h2. Additional Resources
 
