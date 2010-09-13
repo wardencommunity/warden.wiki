@@ -35,4 +35,5 @@ use Warden::Manager do |manager|
       User.get(id)
     end
   end
-end</code></pre>
+end
+</code></pre>
