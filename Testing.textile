@@ -47,7 +47,7 @@ h2. Logout
   get "/foo"
 
   # Logout only the admin user before your application receives a result
-  logout :amin
+  logout :admin
   get "/foo"
 </code></pre>
 
