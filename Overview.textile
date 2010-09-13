@@ -40,7 +40,7 @@ A "strategy" is the place where the logic of authentication is actually run.  Se
 
 h2. Failing Authentication
 
-When authentication should be failed, simply throw an :warden symbol and any point downstream of the Warden middleware.  You can also add an options hash to the throw to include arbitrary information about the throw.  
+When authentication should be failed, simply throw a :warden symbol at any point downstream of the Warden middleware.  You can also add an options hash to the throw to include arbitrary information about the throw.  
 
 <pre><code>
   throw(:warden)  # Bail out for an authentication failure
