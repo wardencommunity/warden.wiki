@@ -2,6 +2,8 @@ h2. Rails
 
 Warden operates as Rack Middleware in your rails application, if you want various controller and view helpers we recommend using the "RailsWarden":http://github.com/hassox/rails_warden gem.
 
+There is also a rails engine "Devise":http://github.com/plataformatec/devise to assist you with your authentication requirements.
+
 h2. Sinatra 
 
 Using warden with Sinatra is straightfoward, but there is a gem, "Sinatra::Warden":http://github.com/jsmestad/sinatra_warden, to for all basic authentication needs. Integrates well with warden_strategies (see below). 
