@@ -1,1 +1,1 @@
-DELETE ME
+Check http://wiki.github.com/plataformatec/devise
