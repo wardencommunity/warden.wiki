@@ -11,8 +11,8 @@ A scope is identified by an object. (I would use a symbol usually)
 h3. Authenticating
 
 <pre><code>
-env['warden'].authenticated?(:scope => :sudo)
-env['warden'].authenticated?(:pgp, :scope => :sudo)
+env['warden'].authenticated?(:sudo)                               # Check the :sudo scope
+env['warden'].authenticate(:pgp, :scope => :sudo)        # Authenticate the :sudo scope with the :pgp strategy
 
 # The same options are available for #authenticate and #authenticate!
 </code></pre> 
