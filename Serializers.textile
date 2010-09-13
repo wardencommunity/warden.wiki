@@ -10,19 +10,21 @@ To implement a serializer, you just need to inherit from Warden::Serializers::Ba
 h2. Creating serializers
 
 Warden comes with two serializers, one to store and fetch user from session and the other one from cookies (useful for remember me feature). By default, on the session serializer is activated, you can configure add your own initializer like this:
-
+<pre><code>
   Warden::Serializers.add(:foo, MySerializer)
+</code></pre>
 
 Or by passing a block.
-
+<pre><code>
   Warden::Serializers.add(:bar) do
     # serializer implementation
   end
+</code></pre>
 
 h2. Setting up and configuring serializers
 
 You can configure serializers when setting up Warden, including setting up on how to serialize and deserialize your users:
-
+<pre><code>
     use Warden::Manager do |manager|
       manager.default_serializers :session, :cookie
 
@@ -36,4 +38,4 @@ You can configure serializers when setting up Warden, including setting up on ho
         end
       end
     end
-    
+</code></pre>
