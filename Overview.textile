@@ -6,7 +6,7 @@ Warden is designed to be lazy.  That is, if you don't use it, it doesn't do anyt
 
 h2. The Why
 
-With the push towards using rack applications many opportunities are opened up.  The promise of multiple applications running in the same process, sub applications and sub-sub applications can be realized.  
+With the push towards using rack applications many opportunities are opening up.  The promise of multiple applications running in the same process, sub applications and sub-sub applications can be realized.  
 
 The lure of multiple applications is appealing to many.  One of the questions however is how to manage authentication in this situation.  Each application could require authentication or a "user".  Overall, authentication will likely be the same "user" for all applications in the rack graph that is allowed to log in to the system.  Authorization aside.
 
