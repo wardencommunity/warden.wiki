@@ -1,0 +1,3 @@
+h2. Sinatra
+
+* A very simple example with warden in Sinatra: https://gist.github.com/b032e2874a7f9665077c
