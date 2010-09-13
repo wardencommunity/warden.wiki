@@ -1,0 +1,32 @@
+Warden provides a way to keep data for an authenticated session separate to normal session data.  This is very useful when using  [[Scopes]] but can also be useful when using a single login.
+
+h2. Setting Data
+
+<pre><code>
+env['warden'].session[:foo] = "bar"
+</code></pre>
+
+With scope:
+<pre><code>
+env['warden'].session(:admin)[:foo] = "Admin Bar"
+</code></pre>
+
+h2. Getting Data
+
+<pre><code>
+env['warden'].session[:foo]
+</code></pre>
+
+With scope:
+<pre><code>
+env['warden'].session(:admin)[:foo]
+</code></pre>
+
+h2. Logout
+
+When logging out, just select the scope to use and the authenticated session data will be cleared.  If no scope is declared all session data will be cleared.
+
+<pre><code>
+env['warden'].logout # logout everyone and clear the session
+env['warden'].logout(:admin) # logout the :admin user
+</code></pre>
