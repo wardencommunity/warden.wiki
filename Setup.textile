@@ -1,6 +1,6 @@
 Warden unfortunately requires some setup.  This can be alleviated somewhat for your framework by using plugins if they're available.  
 
-h2. Rack Setup
+h2. Rack Setup 
 
 Warden _must_ be downstream of some kind of session middleware.  It _must_ have a failure application declared, and you should declare which strategies to use by default.
 
