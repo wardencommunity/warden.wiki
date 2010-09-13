@@ -27,7 +27,7 @@ Warden injects a lazy object into the rack environment at env['warden'].  This l
 
 If you don't want to authenticate a request, just don't ask env['warden'] to authenticate it.  
 
-After authentication is performed.  If it is successful it will provide access to the "user" object.  This can be anything except nil.
+After authentication is performed, if successful, it will provide access to the "user" object.  This can be anything except nil.
 
 <pre><code>
   env['warden'].authenticate(:password)
