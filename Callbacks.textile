@@ -15,6 +15,7 @@ This is called every time the user is set.  The user is set:
 * when the user is set via the _set_user_ method
 
 h3. Example
+
 <pre><code>
 Warden::Manager.after_set_user do |user, auth, opts|
   unless user.active?
