@@ -16,26 +16,26 @@ Warden comes with two serializers, one to store and fetch user from session and 
 
 Or by passing a block.
 <pre><code>
-  Warden::Serializers.add(:bar) do
-    # serializer implementation
-  end
+Warden::Serializers.add(:bar) do
+  # serializer implementation
+end
 </code></pre>
 
 h2. Setting up and configuring serializers
 
 You can configure serializers when setting up Warden, including setting up on how to serialize and deserialize your users:
 <pre><code>
-    use Warden::Manager do |manager|
-      manager.default_serializers :session, :cookie
+  use Warden::Manager do |manager|
+    manager.default_serializers :session, :cookie
 
-      manager.serializers.update(:session) do
-        def serialize(user)
-          user.id
-        end
+    manager.serializers.update(:session) do
+      def serialize(user)
+        user.id
+      end
 
-        def deserialize(id)
-          User.get(id)
-        end
+      def deserialize(id)
+        User.get(id)
       end
     end
+  end
 </code></pre>
