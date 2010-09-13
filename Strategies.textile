@@ -32,6 +32,8 @@ h3. #valid?
 
 The valid? method acts as a guard for the strategy.  It's optional to declare a valid? method, and if you don't declare it, the strategy will always be run.  If you do declare it though, the strategy will only be tried if #valid? evaluates to true.
 
+The strategy above is reasoning that if there's either a 'username' or a 'password' param, then the user is trying to login. If there's only one of them, then the 'User.authenticate' call will fail, but it was still the desired (valid) strategy.
+
 h3. #authenticate!
 
 This is where the work of actually authenticating the request steps in.  Here's where the logic for authenticating your requests occurs.  
