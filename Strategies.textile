@@ -75,7 +75,7 @@ h2.  Sharing Strategies
 
 It is possible to share strategies with any other application that uses Warden.  The benefit from doing this of course depends on your individual situation.  
 
-Some things like OpenID, Facebook or Google a strategy may be useful to share if they're flexible.  However, this kind of community sharing may not fit your needs exactly.  Good strategies can be written and hopefully there will be many that come to light.
+For some things like OpenID, Facebook or Google, a strategy may be useful to share if they're flexible.  However, this kind of community sharing may not fit your needs exactly.  Good strategies can be written and hopefully there will be many that come to light.
 
 Declaring a strategy has been made a simple as possible whilst remaining flexible.  
 
