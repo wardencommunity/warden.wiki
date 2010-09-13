@@ -1,6 +1,7 @@
 h2. Rails 
 
-Warden operates as Rack Middleware in your rails application, if you want various controller and view helpers we recommend using the "RailsWarden":http://github.com/hassox/rails_warden gem.
+h3. Gems
+"RailsWarden":http://github.com/hassox/rails_warden
 
 h3. Rails Engines
 
@@ -9,9 +10,10 @@ h3. Rails Engines
 
 h2. Sinatra 
 
-Using warden with Sinatra is straightfoward, but there is a gem, "Sinatra::Warden":http://github.com/jsmestad/sinatra_warden, to for all basic authentication needs. Integrates well with warden_strategies (see below). 
-
 In addition, an example gist is available here: "http://gist.github.com/107966":http://gist.github.com/107966
+
+"Sinatra Warden":http://github.com/jsmestad/sinatra_warden/
+"Sinatra More":http://github.com/nesquena/sinatra_more/
 
 h2. Additional Resources
 
