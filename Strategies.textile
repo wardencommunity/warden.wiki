@@ -63,11 +63,11 @@ h2. Using Strategies
 
 To use a strategy, refer to it via the label that it was given when it was declared.  eg.
 
-<pre><code>env['warden'].authenticated?(:password)</code></pre>
+<pre><code>env['warden'].authenticate(:password)</code></pre>
 
 To use the :password strategy.  You can use multiple strategies, and each one will be tried in order until either one is halted or none have been.
 
-<pre><code>env['warden'].authenticated?(:password, :basic)</code></pre>
+<pre><code>env['warden'].authenticate(:password, :basic)</code></pre>
 
 This will use the :password, and failing that, the :basic strategies.
 
