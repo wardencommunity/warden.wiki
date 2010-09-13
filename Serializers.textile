@@ -22,6 +22,7 @@ end</code></pre>
 h2. Setting up and configuring serializers
 
 You can configure serializers when setting up Warden, including setting up on how to serialize and deserialize your users:
+
 <pre><code>
 use Warden::Manager do |manager|
   manager.default_serializers :session, :cookie
