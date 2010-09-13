@@ -1,0 +1,39 @@
+Warden uses the concept of serializers to store and fetch information in the client about the logged in user.
+
+To implement a serializer, you just need to inherit from Warden::Serializers::Base and implement the following methods:
+
+* store(user, scope)
+* fetch(scope)
+* stored?(scope)
+* delete(scope, user=nil)
+
+h2. Creating serializers
+
+Warden comes with two serializers, one to store and fetch user from session and the other one from cookies (useful for remember me feature). By default, on the session serializer is activated, you can configure add your own initializer like this:
+
+  Warden::Serializers.add(:foo, MySerializer)
+
+Or by passing a block.
+
+  Warden::Serializers.add(:bar) do
+    # serializer implementation
+  end
+
+h2. Setting up and configuring serializers
+
+You can configure serializers when setting up Warden, including setting up on how to serialize and deserialize your users:
+
+    use Warden::Manager do |manager|
+      manager.default_serializers :session, :cookie
+
+      manager.serializers.update(:session) do
+        def serialize(user)
+          user.id
+        end
+
+        def deserialize(id)
+          User.get(id)
+        end
+      end
+    end
+    
