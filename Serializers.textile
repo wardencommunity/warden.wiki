@@ -9,7 +9,7 @@ To implement a serializer, you just need to inherit from Warden::Serializers::Ba
 
 h2. Creating serializers
 
-Warden comes with a serializer to fetch and store the user from the Rack-managed session.  You can configure add your own initializer like this:
+Warden comes with a serializer to fetch and store the user from the Rack-managed session.  You can add your own initializer like this:
 <pre><code>
 Warden::Serializers.add(:foo, MySerializer)</code></pre>
 
