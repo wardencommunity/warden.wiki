@@ -54,3 +54,7 @@ See [[Failures]] for more information
 h2.  Callbacks
 
 There are a number of callbacks defined at key points in the authentication cycle.  More information can be found at [[Callbacks]]
+
+h2. Scopes
+
+Warden allows for multiple users to be logged in simultaneously.  See [[Scopes]]
