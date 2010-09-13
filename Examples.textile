@@ -22,3 +22,4 @@ A collection of various authentication strategies can be found in "Warden::Strat
 * An example "Twitter OAuth strategy":http://pastie.org/466044 written by Ben Burket
 * An example "BCrypt strategy":http://gist.github.com/131050
 * "Comprehensive OAuth strategy":http://github.com/roman/warden_oauth
+* "OpenID strategy":http://github.com/ursm/warden-openid
