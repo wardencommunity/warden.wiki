@@ -2,7 +2,7 @@ When a failure occurs when authenticating a response in Warden, a rack endpoint 
 
 When you add the middleware to the stack, you need to provide it with a rack endpoint to be called when there is a failure with the authentication.  
 
-h2. Failing Authentication
+h2. Failing Authentication 
 
 To fail authentication simply throw an :warden symbol.  You can throw it as a bare symbol, or with a hash.
 
