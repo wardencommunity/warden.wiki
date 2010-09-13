@@ -1,6 +1,6 @@
 Welcome to the Warden wiki.  Warden provides a mechanism for authentication in Rack based Ruby applications.  It's made with multiple applications sharing within the same rack instance in mind.  
 
-Here's some talky documentation.  There will be an effort to keep this documentation up to date, but the source, and source documentation should be refereed to for specifics.
+Here's some talky documentation.  There will be an effort to keep this documentation up to date, but the source, and source documentation should be referred to for specifics.
 
 Topics:
 
