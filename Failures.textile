@@ -6,8 +6,7 @@ h2. Failing Authentication
 
 To fail authentication simply throw an :warden symbol.  You can throw it as a bare symbol, or with a hash.
 
-<pre><code>
-throw(:warden)  # bails out to the failure application
+<pre><code>throw(:warden)  # bails out to the failure application
 throw(:warden, :some => :option) # bails out to the failure application  and places the options hash in env['warden.options']
 </code></pre>
 
