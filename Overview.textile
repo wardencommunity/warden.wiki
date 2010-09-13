@@ -34,7 +34,7 @@ After authentication is performed, if successful, it will provide access to the 
   env['warden'].user # the user object 
 </code></pre>
 
-By placing it directly after the session middleware, all downstream middleware and applications will have access to the authentication object.  This allows all applications to have a combined, coherent approach to authentication even if they're drop in from another source.  All rack middleware and endpoints can use the same underlying authentication system, even if they have layered different sugary api's on top.
+By placing it directly after the session middleware, all downstream middleware and applications will have access to the authentication object.  This allows all applications to have a combined, coherent approach to authentication even if they're drop in from another source.  All rack middleware and endpoints can use the same underlying authentication system, even if they have layered different sugary APIs on top.
 
 A "strategy" is the place where the logic of authentication is actually run.  See [[Strategies]] for more information.
 
