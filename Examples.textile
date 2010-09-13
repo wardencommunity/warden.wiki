@@ -1,4 +1,16 @@
-* A very simple example of "Warden in Sinatra":http://gist.github.com/107966
-* For Rails Setup See "RailsWarden":http://github.com/hassox/rails_warden
+h2. Rails 
+
+Warden operates as Rack Middleware in your rails application, if you want various controller and view helpers we recommend using the "RailsWarden":http://github.com/hassox/rails_warden gem.
+
+h2. Sinatra 
+
+Using warden with Sinatra is straightfoward, but there is a gem, "Sinatra::Warden":http://github.com/jsmestad/sinatra_warden , to for all basic authentication needs. Integrates well with warden_strategies (see below). 
+
+In addition, an example gist is available here: "http://gist.github.com/107966":http://gist.github.com/107966
+
+h2. Additional Resources
+
+A collection of various authentication strategies can be found in "Warden::Strategies":http://github.com/hassox/warden_strategies
+
 * An example "Twitter OAuth strategy":http://pastie.org/466044 written by Ben Burket
 * An example "BCrypt strategy":http://gist.github.com/131050
