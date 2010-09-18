@@ -6,7 +6,7 @@ Warden _must_ be downstream of some kind of session middleware.  It _must_ have 
 
 <pre><code>
 Rack::Builder.new do
-  use Rack::Session::Cookie
+  use Rack::Session::Cookie, :secret => "replace this with some secret key"
 
   use Warden::Manager do |manager|
     manager.default_strategies :password, :basic
