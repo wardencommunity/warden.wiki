@@ -7,7 +7,6 @@ Topics:
 * [[Overview]] on the why, and what
 * [[Setup]] information to get you going
 * [[Strategies]] are where you put the logic you actually want to use to authenticate
-* [[Serializers]] are how you store in the client information you need to store and fetch the user
 * [[Failures]] do happen.  This is the info on how to handle them and cause them.
 * [[Users]] are key.  Any request that requires authentication has a "user" at the client end
 * [[Callbacks]] are available for key points in the authentication cycle
