@@ -19,3 +19,13 @@ When a failure occurs and :warden is thrown, here's what happens:
 # any options passed to the throw are included at env['warden.options']
 # Any before_failure [[Callbacks]] are called
 # The failure application is called
+
+If you want to change the action that is called on the failure app, simply pass the throw option an :action symbol.  You can do this a couple of ways:
+
+<pre><code>throw(:warden, :action => "different_action")
+
+# or when authenticating
+env['warden'].authenticate! :action => "different_action"
+</code></pre>
+
+You can setup warden to throw to a different failure action per scope.  See [[Setup]] for details.
