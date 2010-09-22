@@ -43,3 +43,47 @@ h2.  Use it in your application
 env['warden'].authenticate!  # use defaults :password and :basic
 env['warden'].authenticate! :password # Use the :password strategy only
 </code></pre>
+
+h2. Advanced Setup (with scopes)
+
+If you just need a single kind of user and don't need to make use of scopes, then perhaps you should skip this part (or at least don't worry about it too much).
+
+When setting up warden, different scopes can be setup to behave differently.  This can be a very powerful technique.  An example will explain this better than words so lets have a look.
+
+<pre><code>
+  # setup extracted from a working rails application
+  use Warden::Manager do |config|
+    config.failure_app = Public::SessionsController.action(:new)
+    config.default_scope = :user
+
+    config.scope_defaults :user,             :strategies => [:password]
+    config.scope_defaults :account,        :store => false,  :strategies => [:account_by_subdomain]
+    config.scope_defaults :membership,  :store => false,  :strategies => [:membership, :account_owner]
+
+    config.scope_defaults(
+      :api,
+      :strategies => [:api_token],
+      :store        => false,
+      :action       => "unauthenticated_api"
+    )
+  end
+</code></pre>
+
+There's a lot going on here.  
+
+h3. Default Scope
+
+By default, warden will set a default scope for you and use that, but you can overwrite it.  We've overwritten it here to be _:user_.  This means that env['warden'].authenticate! will authenticate within the _:user_ scope (since none was specified).  
+
+h3. Scope Defaults
+
+Each scope can be set with a list of default behaviour.  The strategy list to use, weather to persist the result in the session or not, and even the action of the failure application can be set on a per scope basis.
+
+To use any of these scopes in the predefined way, you just authenticate for that scope:
+
+<pre><code>
+  env['warden'].authenticate! :scope => :api
+</code></pre>
+
+This call will authenticate via the :api_token strategy, will not persist in the session and will make the "user" available in the _:api_ scope.  i.e. env['warden'].user(:api)
+
