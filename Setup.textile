@@ -77,7 +77,7 @@ By default, warden will set a default scope for you and use that, but you can ov
 
 h3. Scope Defaults
 
-Each scope can be set with a list of default behaviour.  The strategy list to use, weather to persist the result in the session or not, and even the action of the failure application can be set on a per scope basis.
+Each scope can be set with a list of default behaviour.  The strategy list to use, whether to persist the result in the session or not, and even the action of the failure application can be set on a per scope basis.
 
 To use any of these scopes in the predefined way, you just authenticate for that scope:
 
