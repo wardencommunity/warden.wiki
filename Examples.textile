@@ -14,6 +14,7 @@ h2. Sinatra
 * "Sinatra Warden":http://github.com/jsmestad/sinatra_warden/
 * "Sinatra More":http://github.com/nesquena/sinatra_more/
 * "Example Gist":http://gist.github.com/107966
+* "Sinatra with Warden Example":http://blog.refractalize.org/post/3141970594/warden-and-sinatra
 
 h2. Padrino
 * "Padrino Warden":http://github.com/jondot/padrino-warden/
