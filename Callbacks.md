@@ -5,7 +5,7 @@ There are a number of callbacks at various points in the authentication cycle av
 * before_failure
 * before_logout
 
-With all callbacks, you can add as many as you like, and they will be executed in the order they were declared. If you want to prepend a callback, you should prefix each callback name with "preprend_", e.g. prepend_before_failure, prepend_before_logout and so on, and pass the same arguments described below.
+With all callbacks, you can add as many as you like, and they will be executed in the order they were declared. If you want to prepend a callback, you should prefix each callback name with "prepend_", e.g. prepend_before_failure, prepend_before_logout and so on, and pass the same arguments described below.
 
 h2. after_set_user
 
