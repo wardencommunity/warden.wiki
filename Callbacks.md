@@ -7,7 +7,7 @@ There are a number of callbacks at various points in the authentication cycle av
 
 With all callbacks, you can add as many as you like, and they will be executed in the order they were declared. If you want to prepend a callback, you should prefix each callback name with "prepend_", e.g. prepend_before_failure, prepend_before_logout and so on, and pass the same arguments described below.
 
-h2. after_set_user
+## after_set_user
 
 This is called every time the user is set.  The user is set:
 
@@ -15,7 +15,7 @@ This is called every time the user is set.  The user is set:
 * when the user is initially authenticated
 * when the user is set via the _set_user_ method
 
-h3. Example
+### Example
 
 <pre><code>
 Warden::Manager.after_set_user do |user, auth, opts|
@@ -26,11 +26,11 @@ Warden::Manager.after_set_user do |user, auth, opts|
 end
 </code></pre>
 
-h2. after_authentication
+## after_authentication
 
 Executed every time the user is authenticated (first time in each session).
 
-h3. Example
+### Example
 
 <pre><code>
 Warden::Manager.after_authentication do |user,auth,opts|
@@ -38,13 +38,13 @@ Warden::Manager.after_authentication do |user,auth,opts|
 end
 </code></pre>
 
-h2. before_failure
+## before_failure
 
 This callback is run right before the failure application is called.  [[Failures]]  
 
 This is useful for mutating the env if required by the rack endpoint used.  For example, some endpoints may require request.params[:action] to be set to the method name.
 
-h3. Example
+### Example
 
 <pre><code>
 Warden::Manager.before_failure do |env, opts|
@@ -54,11 +54,11 @@ Warden::Manager.before_failure do |env, opts|
 end
 </code></pre>
 
-h2. before_logout
+## before_logout
 
 This callback is run before each user is logged out. This is useful for deleting a remember_me token from users.
 
-h3. Example
+### Example
 
 <pre><code>
 Warden::Manager.before_logout do |user,auth,opts|
