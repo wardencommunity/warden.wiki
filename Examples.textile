@@ -29,3 +29,4 @@ A collection of various authentication strategies can be found in "Warden::Strat
 * "Comprehensive OAuth strategy":http://github.com/roman/warden_oauth
 * "OpenID strategy":http://github.com/ursm/warden-openid
 * "Complete warden setup example":http://team.skroutz.gr/posts/skroutz-warden/
+* "BrowserID strategy":https://github.com/ringe/warden-browserid
