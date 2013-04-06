@@ -3,6 +3,7 @@ h2. Rails
 h3. Gems
 
 * "RailsWarden":http://github.com/hassox/rails_warden
+* "warden-rspec-rails":https://github.com/ajsharp/warden-rspec-rails
 
 h3. Engines
 
