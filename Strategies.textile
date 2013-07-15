@@ -16,11 +16,11 @@ Lets take a look at defining one:
 Warden::Strategies.add(:password) do
 
   def valid?
-    params[:username] || params[:password]
+    params['username'] || params['password']
   end
 
   def authenticate!
-    u = User.authenticate(params[:username], params[:password])
+    u = User.authenticate(params['username'], params['password'])
     u.nil? ? fail!("Could not log in") : success!(u)
   end
 end
