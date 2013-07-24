@@ -14,9 +14,9 @@ Warden allows all downstream middlewares and endpoints to share a common authent
 
 h2. The How
 
-Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in env['rack.session']).  
+Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in @env['rack.session']@).  
 
-Warden injects a lazy object into the Rack environment at env['warden'].  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
+Warden injects a lazy object into the Rack environment at @env['warden']@.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
 
 <pre><code>  env['warden'].authenticated?               # Ask the question if a request has been previously authenticated
   env['warden'].authenticated?(:foo)         # Ask the question if a request is authenticated for the :foo scope
@@ -24,7 +24,7 @@ Warden injects a lazy object into the Rack environment at env['warden'].  This l
   env['warden'].authenticate!(:password)     # Ensure authentication via the password strategy. If it fails, bail.
 </code></pre>
 
-If you don't want to authenticate a request, just don't ask env['warden'] to authenticate it.  
+If you don't want to authenticate a request, just don't ask @env['warden']@ to authenticate it.  
 
 After authentication is performed, if successful, it will provide access to the "user" object.  This can be anything except nil.
 
