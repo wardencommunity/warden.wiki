@@ -11,7 +11,7 @@ Topics:
 * [[Users]] are key.  Any request that requires authentication has a "user" at the client end
 * [[Callbacks]] are available for key points in the authentication cycle
 * [[Scopes]] allow for multiple simultaneous users to be logged in
-* [[Authenticated Session Data]] ties data to a user.  You can selectively clear out a single users session data without affecting the rest.
+* [[Authenticated Session Data]] ties data to a user.  You can selectively clear out a single user's session data without affecting the rest.
 * [[Examples]] of Warden in use
 * [[External Resources]]
 * [[Testing]] your application
