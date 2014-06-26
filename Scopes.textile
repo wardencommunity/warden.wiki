@@ -33,4 +33,4 @@ env['warden'].logout(:admin)  # logout the :admin user
 
 h2.  Keeping Each User's Data Separate
 
-You can keep each users data separate by using the [[Authenticated Session Data]] feature.
+You can keep each user's data separate by using the [[Authenticated Session Data]] feature.
