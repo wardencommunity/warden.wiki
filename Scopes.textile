@@ -1,6 +1,6 @@
 Warden allows for multiple users to be logged in at the same time.  This should be used very cautiously.  
 
-Sudo access, or a publisher checking what viewing it as another user will look like, or a secured authentication step for checkout.  You could also use scopes to authenticate a users access to a particular account.
+Sudo access, or a publisher checking what viewing it as another user will look like, or a secured authentication step for checkout.  You could also use scopes to authenticate a user's access to a particular account.
 
 By default the scope is :default.  The :default scope is used whenever no scope is stated.
 
