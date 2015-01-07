@@ -56,15 +56,15 @@ When setting up warden, different scopes can be setup to behave differently.  Th
     config.failure_app = Public::SessionsController.action(:new)
     config.default_scope = :user
 
-    config.scope_defaults :user,             :strategies => [:password]
-    config.scope_defaults :account,        :store => false,  :strategies => [:account_by_subdomain]
+    config.scope_defaults :user,        :strategies => [:password]
+    config.scope_defaults :account,     :store => false,  :strategies => [:account_by_subdomain]
     config.scope_defaults :membership,  :store => false,  :strategies => [:membership, :account_owner]
 
     config.scope_defaults(
       :api,
       :strategies => [:api_token],
-      :store        => false,
-      :action       => "unauthenticated_api"
+      :store      => false,
+      :action     => "unauthenticated_api"
     )
   end
 </code></pre>
