@@ -36,9 +36,9 @@ The two sets of session data are scoped, but still reside in the same session. N
 
     redirect_to warden.session(:admin)[:redirect_back] || "/admin"
 
-When you log out the user in the example above. The user is removed from the overall session (they're logged out) but their scoped session data is also cleared. The admins scoped session data is however left intact.
+When you log out the user in the example above, the user is removed from the overall session (they're logged out) but their scoped session data is also cleared. The admin's scoped session data is, however, left intact.
 
-If you just want to log out all sessions and clear all session data.
+If you just want to log out all sessions and clear all session data:
   
     env['warden'].logout
 
