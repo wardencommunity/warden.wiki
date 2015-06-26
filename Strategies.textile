@@ -56,8 +56,8 @@ There are also a number of actions you can take in your strategy.
 
 There's a couple of misc things to do too:
 
-* headers # set headers to respond with relevant to the strategy
-* errors    # provides access to an errors object.  Here you can put in errors relating to authentication
+* @headers@ _set headers to respond with relevant to the strategy._
+* @errors@  _provides access to an errors object.  Here you can put in errors relating to authentication._
 
 h2. Using Strategies
 
