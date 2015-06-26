@@ -40,24 +40,24 @@ This is where the work of actually authenticating the request steps in.  Here's 
 
 You have a number of request related methods available.
 
-* request # Rack::Request object
-* session # The session object for the request
-* params # The parameters of the request
-* env       # The Rack env object
+* @request@ - Rack::Request object
+* @session@ - The session object for the request
+* @params@  - The parameters of the request
+* @env@     - The Rack env object
 
 There are also a number of actions you can take in your strategy.
 
-* @halt!@      - _halts cascading of strategies.  Makes this one the last one processed._
-* @pass@       - _ignore this strategy.  It is not required to call this and this is only sugar._
-* @success!@   - _Supply @success!@ with a user object  to *log in*  a user.  Causes a @halt!@._
-* @fail!@      - _Sets the strategy to fail. Causes a @halt!@._
-* @redirect!@  - _redirect to another url.  You can supply it with params to be encoded and also options.  Causes a @halt!@._
-* @custom!@    - _return a custom rack array to be handed back untouched.  Causes a @halt!@._
+* @halt!@      - halts cascading of strategies.  Makes this one the last one processed.
+* @pass@       - ignore this strategy.  It is not required to call this and this is only sugar.
+* @success!@   - Supply @success!@ with a user object  to *log in*  a user.  Causes a @halt!@.
+* @fail!@      - Sets the strategy to fail. Causes a @halt!@.
+* @redirect!@  - redirect to another url.  You can supply it with params to be encoded and also options.  Causes a @halt!@.
+* @custom!@    - return a custom rack array to be handed back untouched.  Causes a @halt!@.
 
 There's a couple of misc things to do too:
 
-* @headers@ _set headers to respond with relevant to the strategy._
-* @errors@  _provides access to an errors object.  Here you can put in errors relating to authentication._
+* @headers@ - set headers to respond with relevant to the strategy.
+* @errors@  - provides access to an errors object.  Here you can put in errors relating to authentication.
 
 h2. Using Strategies
 
