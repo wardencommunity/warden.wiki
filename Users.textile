@@ -7,20 +7,32 @@ h2. Accessing a user
 
 To access the user, simply call _user_ on the auth object.
 
-<pre><code>env['warden'].user # provides the currently logged in user
-</code></pre>
+```ruby
+env['warden'].user # provides the currently logged in user
+```
 
 If you're using a scoped authentication ([[scopes]]) you need to tell it which scoped user you would like:
-<pre><code>env['warden'].user(:sudo)</code></pre>
+
+```ruby
+env['warden'].user(:sudo)
+```
 
 h2. Setting the User
 
 The act of authentication will set the user when successful.  Sometimes you may want to set the user manually.
 
-<pre><code>env['warden'].set_user(@user)</code></pre>
+```ruby
+env['warden'].set_user(@user)
+```
 
 Or if using scopes
-<pre><code> env['warden'].set_user(@user, :scope => :admin)</code></pre>
+
+```ruby
+env['warden'].set_user(@user, :scope => :admin)
+```
 
 You can also set store to false to set the user for that request, but do not store it in session
-<pre><code> env['warden'].set_user(@user, :store => false)</code></pre>
+
+```ruby
+env['warden'].set_user(@user, :store => false)
+```
