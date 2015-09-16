@@ -10,56 +10,56 @@ You need to include the _Warden::Test::Helpers_ in the scope of your application
 
 Also, and importantly, you need to reset warden in test mode in the cleanup phase of your test framework with _Warden.test_reset!_
 
-<pre><code>
-  include Warden::Test::Helpers
+```ruby
+include Warden::Test::Helpers
 
-  after{ Warden.test_reset! }
-</code></pre>
+after { Warden.test_reset! }
+```
 
 h2. Login
 
-<pre><code>
-  # setup the helpers by including them into your test scope
-  include Warden::Test::Helpers  
+```ruby
+# setup the helpers by including them into your test scope
+include Warden::Test::Helpers  
 
-  # To login for the next action as "A User"
-  login_as "A User"
-  get "/foo"
+# To login for the next action as "A User"
+login_as "A User"
+get "/foo"
 
-  # To login for the next action as "An Admin"
-  login_as "An Admin", :scope => :admin
-  get "/foo"
+# To login for the next action as "An Admin"
+login_as "An Admin", :scope => :admin
+get "/foo"
 
-  # Login both an admin and standard user
-  login_as "A User"
-  login_as "An Admin", :scope => :admin
-  get "/foo"
-</code></pre>
+# Login both an admin and standard user
+login_as "A User"
+login_as "An Admin", :scope => :admin
+get "/foo"
+```
 
 h2. Logout
 
-<pre><code>
-  # setup the helpers
-  include Warden::Test::Helpers
+```ruby
+# setup the helpers
+include Warden::Test::Helpers
 
-  # Logout all users _before_ your application receives the request
-  logout
-  get "/foo"
+# Logout all users _before_ your application receives the request
+logout
+get "/foo"
 
-  # Logout only the admin user before your application receives a result
-  logout :admin
-  get "/foo"
-</code></pre>
+# Logout only the admin user before your application receives a result
+logout :admin
+get "/foo"
+```
 
 h2. Custom
 
-<pre><code>
-  # setup the helpers
-  include Warden::Test::Helpers
+```ruby
+# setup the helpers
+include Warden::Test::Helpers
 
-  # When you add an on_next_request block. It's executed when the request hits warden.  Once it's hit, it is consumed and does not affect further requests
-  # This example logs in a user
-  Warden.on_next_request do |proxy|
-    proxy.set_user("Some User", :scope => :foo)
-  end
-</code></pre>
+# When you add an on_next_request block. It's executed when the request hits warden.  Once it's hit, it is consumed and does not affect further requests
+# This example logs in a user
+Warden.on_next_request do |proxy|
+  proxy.set_user("Some User", :scope => :foo)
+end
+```
