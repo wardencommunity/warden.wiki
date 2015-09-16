@@ -6,9 +6,10 @@ h2. Failing Authentication
 
 To fail authentication simply throw an :warden symbol.  You can throw it as a bare symbol, or with a hash.
 
-<pre><code>throw(:warden)  # bails out to the failure application
+```ruby
+throw(:warden)  # bails out to the failure application
 throw(:warden, :some => :option) # bails out to the failure application  and places the options hash in env['warden.options']
-</code></pre>
+```
 
 This can be thrown in any downstream middleware or endpoint. 
 
@@ -22,10 +23,11 @@ When a failure occurs and :warden is thrown, here's what happens:
 
 If you want to change the action that is called on the failure app, simply pass the throw option an :action symbol.  You can do this a couple of ways:
 
-<pre><code>throw(:warden, :action => "different_action")
+```ruby
+throw(:warden, :action => "different_action")
 
 # or when authenticating
 env['warden'].authenticate! :action => "different_action"
-</code></pre>
+```
 
 You can setup warden to throw to a different failure action per scope.  See [[Setup]] for details.
