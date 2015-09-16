@@ -20,14 +20,14 @@ This is called every time the user is set.  The user is set:
 
 ### Example
 
-<pre><code>
+```ruby
 Warden::Manager.after_set_user do |user, auth, opts|
   unless user.active?
     auth.logout
     throw(:warden, :message => "User not active")
   end
 end
-</code></pre>
+```
 
 ## after_authentication
 
@@ -35,11 +35,11 @@ Executed every time the user is authenticated (first time in each session).
 
 ### Example
 
-<pre><code>
+```ruby
 Warden::Manager.after_authentication do |user,auth,opts|
   user.last_login = Time.now
 end
-</code></pre>
+```
 
 ## before_failure
 
@@ -49,13 +49,13 @@ This is useful for mutating the env if required by the rack endpoint used.  For 
 
 ### Example
 
-<pre><code>
+```ruby
 Warden::Manager.before_failure do |env, opts|
   request = Rack::Request.new(env)
   env['SCRIPT_INFO'] =~ /\/(.*)/
   request.params[:action] = $1
 end
-</code></pre>
+```
 
 ## before_logout
 
@@ -63,9 +63,9 @@ This callback is run before each user is logged out. This is useful for deleting
 
 ### Example
 
-<pre><code>
+```ruby
 Warden::Manager.before_logout do |user,auth,opts|
   user.forget_me!
   auth.response.delete_cookie "remember_token"
 end
-</code></pre>
+```
