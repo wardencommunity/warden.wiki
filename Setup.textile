@@ -4,7 +4,7 @@ h2. Rack Setup
 
 Warden _must_ be downstream of some kind of session middleware.  It _must_ have a failure application declared, and you should declare which strategies to use by default.
 
-<pre><code>
+```ruby
 Rack::Builder.new do
   use Rack::Session::Cookie, :secret => "replace this with some secret key"
 
@@ -15,13 +15,13 @@ Rack::Builder.new do
 
   run SomeApp
 end
-</code></pre>
+```
 
 h2. Session Setup
 
 One of the results of using any kind of object as a user object, is that you need to tell Warden how to serialize the user in and out of the session.  You'll need to set this up
 
-<pre><code>
+```ruby
 Warden::Manager.serialize_into_session do |user|
   user.id
 end
@@ -29,7 +29,7 @@ end
 Warden::Manager.serialize_from_session do |id|
   User.get(id)
 end
-</code></pre>
+```
 
 This can of course be as complex as needed.
 
@@ -39,10 +39,10 @@ You'll need to declare some strategies to be able to get Warden to actually auth
 
 h2.  Use it in your application
 
-<pre><code>
+```ruby
 env['warden'].authenticate!  # use defaults :password and :basic
 env['warden'].authenticate! :password # Use the :password strategy only
-</code></pre>
+```
 
 h2. Advanced Setup (with scopes)
 
@@ -50,24 +50,24 @@ If you just need a single kind of user and don't need to make use of scopes, the
 
 When setting up warden, different scopes can be setup to behave differently.  This can be a very powerful technique.  An example will explain this better than words so lets have a look.
 
-<pre><code>
-  # setup extracted from a working rails application
-  use Warden::Manager do |config|
-    config.failure_app = Public::SessionsController.action(:new)
-    config.default_scope = :user
+```ruby
+# setup extracted from a working rails application
+use Warden::Manager do |config|
+  config.failure_app = Public::SessionsController.action(:new)
+  config.default_scope = :user
 
-    config.scope_defaults :user,        :strategies => [:password]
-    config.scope_defaults :account,     :store => false,  :strategies => [:account_by_subdomain]
-    config.scope_defaults :membership,  :store => false,  :strategies => [:membership, :account_owner]
+  config.scope_defaults :user,        :strategies => [:password]
+  config.scope_defaults :account,     :store => false,  :strategies => [:account_by_subdomain]
+  config.scope_defaults :membership,  :store => false,  :strategies => [:membership, :account_owner]
 
-    config.scope_defaults(
-      :api,
-      :strategies => [:api_token],
-      :store      => false,
-      :action     => "unauthenticated_api"
-    )
-  end
-</code></pre>
+  config.scope_defaults(
+    :api,
+    :strategies => [:api_token],
+    :store      => false,
+    :action     => "unauthenticated_api"
+  )
+end
+```
 
 There's a lot going on here.  
 
@@ -81,9 +81,8 @@ Each scope can be set with a list of default behaviour.  The strategy list to us
 
 To use any of these scopes in the predefined way, you just authenticate for that scope:
 
-<pre><code>
-  env['warden'].authenticate! :scope => :api
-</code></pre>
+```ruby
+env['warden'].authenticate! :scope => :api
+```
 
 This call will authenticate via the :api_token strategy, will not persist in the session and will make the "user" available in the _:api_ scope.  i.e. env['warden'].user(:api)
-
