@@ -12,7 +12,7 @@ Many strategies can be defined and selectively used.
 
 Lets take a look at defining one:
 
-<pre><code>
+```ruby
 Warden::Strategies.add(:password) do
 
   def valid?
@@ -24,7 +24,7 @@ Warden::Strategies.add(:password) do
     u.nil? ? fail!("Could not log in") : success!(u)
   end
 end
-</code></pre>
+```
 
 This declares a strategy called :password.  The two things to note are the _#authenticate!_ and _#valid?_ methods.
 
@@ -63,11 +63,15 @@ h2. Using Strategies
 
 To use a strategy, refer to it via the label that it was given when it was declared.  eg.
 
-<pre><code>env['warden'].authenticate(:password)</code></pre>
+```ruby
+env['warden'].authenticate(:password)
+```
 
 To use the :password strategy.  You can use multiple strategies, and each one will be tried in order until either one is halted or none have been.
 
-<pre><code>env['warden'].authenticate(:password, :basic)</code></pre>
+```ruby
+env['warden'].authenticate(:password, :basic)
+```
 
 This will use the :password, and failing that, the :basic strategies.
 
