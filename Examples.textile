@@ -17,7 +17,7 @@ h2. Sinatra
 * "Example Gist":http://gist.github.com/107966
 * "Another Example for Sinatra":https://gist.github.com/1327195
 * "Sinatra with Warden Example":http://blog.refractalize.org/post/3141970594/warden-and-sinatra
-* "Using Warden to Secure a Sinatra REST API":https://github.com/nmattisson/sinatra-warden-api
+* "Using Warden to Secure a Sinatra REST API":https://github.com/pigri/sinatra-warden-api
 
 h2. Padrino
 * "Padrino Warden":http://github.com/jondot/padrino-warden/
