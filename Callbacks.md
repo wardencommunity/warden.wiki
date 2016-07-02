@@ -1,4 +1,4 @@
-There are a number of callbacks at various points in the authentication cycle available.
+****There are a number of callbacks at various points in the authentication cycle available.
 
 * after_set_user
 * after_authentication
