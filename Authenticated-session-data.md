@@ -1,4 +1,4 @@
-Warden scopes provide a mechanism to allow multiple authenticated to reside within a single session.
+Warden scopes provide a mechanism to allow multiple authenticated users to reside within a single session.
 
 As an example, consider that you have two scopes that you use. :admin, and :user. The :user scope is used when a general user logs in, and is used for access to the application. The :admin scope is used to login users who are admins. This is not really about authorization, this is just a way to organize your session. It's up to you to decide what the difference is between them in the strategy.
 
