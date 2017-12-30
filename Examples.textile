@@ -4,7 +4,7 @@ h3. Gems
 
 * "RailsWarden":http://github.com/hassox/rails_warden
 * "warden-rspec-rails":https://github.com/ajsharp/warden-rspec-rails
-* "warden-jwt_auth": https://github.com/waiting-for-dev/warden-jwt_auth
+* "warden-jwt_auth":https://github.com/waiting-for-dev/warden-jwt_auth
 
 h3. Engines
 
