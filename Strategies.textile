@@ -67,7 +67,7 @@ To use a strategy, refer to it via the label that it was given when it was decla
 env['warden'].authenticate(:password)
 ```
 
-To use the :password strategy.  You can use multiple strategies, and each one will be tried in order until either one is halted or none have been.
+to use the :password strategy.  You can use multiple strategies, and each one will be tried in order until either one is halted or none have been.
 
 ```ruby
 env['warden'].authenticate(:password, :basic)
