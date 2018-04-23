@@ -1,6 +1,6 @@
 Warden unfortunately requires some setup.  This can be alleviated somewhat for your framework by using plugins if they're available.  
 
-h2. Rack Setup 
+## Rack Setup 
 
 Warden _must_ be downstream of some kind of session middleware.  It _must_ have a failure application declared, and you should declare which strategies to use by default.
 
@@ -17,7 +17,7 @@ Rack::Builder.new do
 end
 ```
 
-h2. Session Setup
+## Session Setup
 
 One of the results of using any kind of object as a user object, is that you need to tell Warden how to serialize the user in and out of the session.  You'll need to set this up
 
@@ -33,18 +33,18 @@ end
 
 This can of course be as complex as needed.
 
-h2. Declare Some Strategies
+## Declare Some Strategies
 
 You'll need to declare some strategies to be able to get Warden to actually authenticate.  See the [[Strategies]] page for more information.
 
-h2.  Use it in your application
+##  Use it in your application
 
 ```ruby
 env['warden'].authenticate!  # use defaults :password and :basic
 env['warden'].authenticate! :password # Use the :password strategy only
 ```
 
-h2. Advanced Setup (with scopes)
+## Advanced Setup (with scopes)
 
 If you just need a single kind of user and don't need to make use of scopes, then perhaps you should skip this part (or at least don't worry about it too much).
 
@@ -71,11 +71,11 @@ end
 
 There's a lot going on here.  
 
-h3. Default Scope
+### Default Scope
 
 By default, warden will set a default scope for you and use that, but you can overwrite it.  We've overwritten it here to be `:user`.  This means that `env['warden'].authenticate!` will authenticate within the `:user` scope (since none was specified).  
 
-h3. Scope Defaults
+### Scope Defaults
 
 Each scope can be set with a list of default behaviour.  The strategy list to use, whether to persist the result in the session or not, and even the action of the failure application can be set on a per scope basis.
 
