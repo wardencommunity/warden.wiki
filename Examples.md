@@ -30,7 +30,10 @@ A collection of various authentication strategies can be found in [Warden::Strat
 
 * An example [Twitter OAuth strategy](http://pastie.org/466044) written by Ben Burket
 * An example [BCrypt strategy](http://gist.github.com/131050)
-* [Comprehensive OAuth strategy](http://github.com/roman/warden_oauth)
-* [OpenID strategy](http://github.com/ursm/warden-openid)
-* [BrowserID strategy](https://github.com/ringe/warden-browserid)
+* [Comprehensive OAuth strategy](http://github.com/roman/warden_oauth) - last check-in 2010
+* [warden-OpenID](https://github.com/ursm/warden-openid) - last check-in 2010
 * [Google Cloud Identity-Aware Proxy strategy](https://github.com/mshytikov/gcp_iap_warden)
+
+## Alumni technologies
+
+* [warden-browserid](https://github.com/ringe/warden-browserid) - depended on Mozilla's Persona (shut down in November 2016)
