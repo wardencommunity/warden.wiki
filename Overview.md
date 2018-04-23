@@ -1,10 +1,10 @@
-h2. The What 
+## The What 
 
 Warden is a Rack-based middleware, designed to provide a mechanism for authentication in Ruby web applications.  It is a common mechanism that fits into the Rack Machinery to offer powerful options for authentication.
 
 Warden is designed to be lazy.  That is, if you don't use it, it doesn't do anything, but when you do use it, it will spring into action and provide an underlying mechanism to allow authentication in any Rack-based application.
 
-h2. The Why
+## The Why
 
 With the push towards using Rack applications many opportunities are opening up.  The promise of multiple applications running in the same process, sub-applications and sub-sub-applications can be realized.  
 
@@ -12,11 +12,11 @@ The lure of multiple applications is appealing to many.  One of the questions ho
 
 Warden allows all downstream middlewares and endpoints to share a common authentication mechanism, whilst still allowing the overall application to manage it.  Each application can access the authenticated user, or request authentication in the same way, using the same logic throughout the Rack graph.  Each application can layer whatever sugary API on top, and the underlying system will still work.
 
-h2. The How
+## The How
 
-Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in @env['rack.session']@).  
+Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in `env['rack.session']`).  
 
-Warden injects a lazy object into the Rack environment at @env['warden']@.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
+Warden injects a lazy object into the Rack environment at `env['warden']`.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
 
 ```ruby
 # Ask the question if a request has been previously authenticated
@@ -32,7 +32,7 @@ env['warden'].authenticate(:password)
 env['warden'].authenticate!(:password)
 ```
 
-If you don't want to authenticate a request, just don't ask @env['warden']@ to authenticate it.  
+If you don't want to authenticate a request, just don't ask `env['warden']` to authenticate it.  
 
 After authentication is performed, if successful, it will provide access to the "user" object.  This can be anything except nil.
 
@@ -45,9 +45,9 @@ By placing it directly after the session middleware, all downstream middleware a
 
 A "strategy" is the place where the logic of authentication is actually run.  See [[Strategies]] for more information.
 
-h2. Failing Authentication
+## Failing Authentication
 
-When authentication should be failed, simply throw a :warden symbol at any point downstream of the Warden middleware.  You can also add an options hash to the throw to include arbitrary information about the throw.  
+When authentication should be failed, simply throw a `:warden` Symbol at any point downstream of the Warden middleware.  You can also add an options hash to the throw, to include arbitrary information about the throw.  
 
 ```ruby
 throw(:warden)  # Bail out for an authentication failure
@@ -58,10 +58,10 @@ What this does is bail out to a "failure application" that you must set up.  The
 
 See [[Failures]] for more information
 
-h2.  Callbacks
+## Callbacks
 
 There are a number of callbacks defined at key points in the authentication cycle.  More information can be found at [[Callbacks]]
 
-h2. Scopes
+## Scopes
 
 Warden allows for multiple users to be logged in simultaneously.  See [[Scopes]]
