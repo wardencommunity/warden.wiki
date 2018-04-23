@@ -73,7 +73,7 @@ There's a lot going on here.
 
 h3. Default Scope
 
-By default, warden will set a default scope for you and use that, but you can overwrite it.  We've overwritten it here to be _:user_.  This means that env['warden'].authenticate! will authenticate within the _:user_ scope (since none was specified).  
+By default, warden will set a default scope for you and use that, but you can overwrite it.  We've overwritten it here to be `:user`.  This means that `env['warden'].authenticate!` will authenticate within the `:user` scope (since none was specified).  
 
 h3. Scope Defaults
 
@@ -85,4 +85,4 @@ To use any of these scopes in the predefined way, you just authenticate for that
 env['warden'].authenticate! :scope => :api
 ```
 
-This call will authenticate via the :api_token strategy, will not persist in the session and will make the "user" available in the _:api_ scope.  i.e. env['warden'].user(:api)
+This call will authenticate via the `:api_token` strategy, will not persist in the session and will make the "user" available in the `:api` scope.  i.e. `env['warden'].user(:api)`
