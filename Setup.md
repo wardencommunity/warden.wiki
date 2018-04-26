@@ -85,4 +85,4 @@ To use any of these scopes in the predefined way, you just authenticate for that
 env['warden'].authenticate! :scope => :api
 ```
 
-This call will authenticate via the `:api_token` strategy, will not persist in the session and will make the "user" available in the `:api` scope.  i.e. `env['warden'].user(:api)`
+This call will authenticate via the `:api_token` strategy, will not persist in the session and will make the "user" available in the `:api` scope.  i.e. `env['warden'].user(:api)`.
