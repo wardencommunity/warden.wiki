@@ -10,7 +10,7 @@ With the push towards using Rack applications many opportunities are opening up.
 
 The lure of multiple applications is appealing to many.  One of the questions however is how to manage authentication in this situation.  Each application could require authentication or a "user".  Overall, authentication will likely be the same "user" for all applications in the Rack graph that is allowed to log in to the system.  Authorization aside.
 
-Warden allows all downstream middlewares and endpoints to share a common authentication mechanism, whilst still allowing the overall application to manage it.  Each application can access the authenticated user, or request authentication in the same way, using the same logic throughout the Rack graph.  Each application can layer whatever sugary API on top, and the underlying system will still work.
+Warden allows all downstream middlewares and endpoints to share a common authentication mechanism, while still allowing the overall application to manage it.  Each application can access the authenticated user, or request authentication in the same way, using the same logic throughout the Rack graph.  Each application can layer whatever sugary API on top, and the underlying system will still work.
 
 ## The How
 
