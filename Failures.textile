@@ -1,10 +1,10 @@
-When a failure occurs when authenticating a response in Warden, a rack endpoint is called.  This Rack endpoint is refered to as the _failure app_.
+When a failure occurs when authenticating a response in Warden, a rack endpoint is called.  This Rack endpoint is referred to as the _failure app_.
 
 When you add the middleware to the stack, you need to provide it with a rack endpoint to be called when there is a failure with the authentication.  
 
 h2. Failing Authentication 
 
-To fail authentication simply throw an :warden symbol.  You can throw it as a bare symbol, or with a hash.
+To fail authentication simply throw a :warden symbol.  You can throw it as a bare symbol, or with a hash.
 
 ```ruby
 throw(:warden)  # bails out to the failure application
