@@ -14,9 +14,9 @@ With all callbacks, you can add as many as you like, and they will be executed i
 
 This is called every time the user is set.  The user is set:
 
-* on each request when they are accessed for the first time via @env['warden'].user@
+* on each request when they are accessed for the first time via `env['warden'].user`
 * when the user is initially authenticated
-* when the user is set via the @set_user@ method
+* when the user is set via the `set_user` method
 
 ### Example
 
