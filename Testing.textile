@@ -2,13 +2,14 @@ Warden is a rack application, and therefore full stack testing is the way to go 
 
 I tend to favour using rack-test for testing.  Warden ships with some test helpers as of version 0.9.5. 
 
-All examples assume Rack::Test
+All examples assume Rack::Test.
 
 h2. Requirements
 
-You need to include the _Warden::Test::Helpers_ in the scope of your application to provide the helpers
+You need to include the @Warden::Test::Helpers@ in the scope of your application to provide the helpers.
 
-Also, and importantly, you need to reset warden in test mode in the cleanup phase of your test framework with _Warden.test_reset!_
+Also, and importantly, you need to reset warden in test mode in the cleanup phase of your test framework with 
+@Warden.test_reset!@
 
 ```ruby
 include Warden::Test::Helpers
@@ -57,8 +58,11 @@ h2. Custom
 # setup the helpers
 include Warden::Test::Helpers
 
-# When you add an on_next_request block. It's executed when the request hits warden.  Once it's hit, it is consumed and does not affect further requests
-# This example logs in a user
+# When you add an on_next_request block, it's executed when the 
+# request hits warden. Once it's hit, it is consumed and does not 
+# affect further requests.
+# 
+# This example logs in a user:
 Warden.on_next_request do |proxy|
   proxy.set_user("Some User", :scope => :foo)
 end
