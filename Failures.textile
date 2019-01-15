@@ -7,8 +7,12 @@ h2. Failing Authentication
 To fail authentication simply throw a :warden symbol.  You can throw it as a bare symbol, or with a hash.
 
 ```ruby
-throw(:warden)  # bails out to the failure application
-throw(:warden, :some => :option) # bails out to the failure application  and places the options hash in env['warden.options']
+# Bails out to the failure application:
+throw(:warden)
+
+# Bails out to the failure application and places
+# the options hash in env['warden.options']:
+throw(:warden, :some => :option) 
 ```
 
 This can be thrown in any downstream middleware or endpoint. 
