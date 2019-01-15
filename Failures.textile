@@ -19,9 +19,9 @@ This can be thrown in any downstream middleware or endpoint.
 
 When a failure occurs and :warden is thrown, here's what happens:
 
-# The lazy auth object is checked for redirects, custom rack responses etc.  If there is a failure, or nothing has occurred, the failure app is called
-# env['PATH_INFO'] is re-written to "/unauthenticated"
-# any options passed to the throw are included at env['warden.options']
+# The lazy auth object is checked for redirects, custom rack responses etc.  If there is a failure, or nothing has occurred, the failure app is called.
+# `env['PATH_INFO']` is re-written to `"/unauthenticated"`
+# any options passed to the throw are included at `env['warden.options']`
 # Any before_failure [[Callbacks]] are called
 # The failure application is called
 
