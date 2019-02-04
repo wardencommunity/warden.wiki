@@ -53,7 +53,10 @@ When setting up warden, different scopes can be setup to behave differently.  Th
 ```ruby
 # setup extracted from a working rails application
 use Warden::Manager do |config|
-  config.failure_app = Public::SessionsController.action(:new)
+  config.failure_app = ->(env) do
+    env['REQUEST_METHOD'] = 'GET'
+    SessionsController.action(:new).call(env)
+  end
   config.default_scope = :user
 
   config.scope_defaults :user,        :strategies => [:password]
