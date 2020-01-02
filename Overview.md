@@ -14,31 +14,31 @@ Warden allows all downstream middlewares and endpoints to share a common authent
 
 ## The How
 
-Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in `env['rack.session']`).  
+Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in `request.env['rack.session']`).  
 
-Warden injects a lazy object into the Rack environment at `env['warden']`.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
+Warden injects a lazy object into the Rack environment at `request.env['warden']`.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
 
 ```ruby
 # Ask the question if a request has been previously authenticated
-env['warden'].authenticated?
+request.env['warden'].authenticated?
 
 # Ask the question if a request is authenticated for the :foo scope
-env['warden'].authenticated?(:foo)
+request.env['warden'].authenticated?(:foo)
 
 # Try to authenticate via the :password strategy.  If it fails proceed anyway.
-env['warden'].authenticate(:password)
+request.env['warden'].authenticate(:password)
 
 # Ensure authentication via the password strategy. If it fails, bail.
-env['warden'].authenticate!(:password)
+request.env['warden'].authenticate!(:password)
 ```
 
-If you don't want to authenticate a request, just don't ask `env['warden']` to authenticate it.  
+If you don't want to authenticate a request, just don't ask `request.env['warden']` to authenticate it.  
 
 After authentication is performed, if successful, it will provide access to the "user" object.  This can be anything except nil.
 
 ```ruby
-env['warden'].authenticate(:password)
-env['warden'].user # the user object 
+request.env['warden'].authenticate(:password)
+request.env['warden'].user # the user object 
 ```
 
 By placing it directly after the session middleware, all downstream middleware and applications will have access to the authentication object.  This allows all applications to have a combined, coherent approach to authentication even if they're dropped in from another source.  All Rack middlewares and endpoints can use the same underlying authentication system, even if they have layered different sugary APIs on top.
