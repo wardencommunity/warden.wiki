@@ -14,7 +14,7 @@ Warden allows all downstream middlewares and endpoints to share a common authent
 
 ## The How
 
-Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in `env['rack.session']`).  
+Warden sits in the Rack stack, _after_ the session middleware (that stores a session, hash-like object in `env['rack.session']`).  - **NOTE** For Rails users, the Rack environment can be accessed at `request.env`, you may want to do `env = request.env` to follow along.
 
 Warden injects a lazy object into the Rack environment at `env['warden']`.  This lazy object allows you to interact with it to ask if it's authenticated or to force authentication to occur in any downstream piece of Rack machinery.  If the request is authenticated, warden gets out of the way.  If it's not, you can "fail" it and cause it to react.
 
