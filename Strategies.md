@@ -6,7 +6,7 @@ Warden uses the concept of cascading strategies to determine if a request should
 
 ## What is a Strategy
 
-Conceptually a strategy is where you put the logic for authenticating a request.  Practically it's a descendent of Warden::Strategies::Base.
+Conceptually a strategy is where you put the logic for authenticating a request.  Practically it's a descendent of `Warden::Strategies::Base`.
 
 Many strategies can be defined and selectively used.
 
