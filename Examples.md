@@ -8,7 +8,6 @@
 ### Engines
 
 * [Devise](http://github.com/plataformatec/devise)
-* [Prison](http://github.com/jnicklas/prison) - last check-in 2009
 
 ## Sinatra 
 
