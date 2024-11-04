@@ -69,3 +69,15 @@ Warden::Manager.before_logout do |user,auth,opts|
   auth.response.delete_cookie "remember_token"
 end
 ```
+
+## on_request
+
+This callback is run on every request just after the warden proxy is initialized.
+
+### Example
+
+```ruby
+Warden::Manager.on_request do |proxy|
+  proxy.env['Custom header'] = 'my-header'
+end
+```
